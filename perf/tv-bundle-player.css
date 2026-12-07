@@ -1,0 +1,11 @@
+/* TV player bundle: tv-no-play-flash + tv-no-player-button-transition + tv-no-pause-screen-fade, with a pause/play circle in the middle in place of the play flash. Do not enable together with those single files. */
+/* Circle in the middle: paused = pause circle, hidden while the pause screen shows; on resume = play circle for a moment.
+   A transition, not an animation, so nothing shows when the player opens (it starts unpaused and waiting). Look taken from HTPC Style (community ax7025fm99). */
+[data-tv] [data-ui=play-flash]{display:none}
+html[data-tv] [data-ui=player-controls]::after{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;pointer-events:none;box-sizing:border-box;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 36px rgba(0,0,0,.35);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M7.5 4.5v15l12-7.5z'/%3E%3C/svg%3E") center/38px no-repeat,linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)),rgba(20,20,26,.45);opacity:0;transition:opacity .3s ease-out .3s}
+html[data-tv] [data-ui=player-controls][data-paused]:not([data-waiting])::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Crect x='6' y='4.5' width='4' height='15' rx='1'/%3E%3Crect x='14' y='4.5' width='4' height='15' rx='1'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));opacity:1;transition:none}
+html[data-tv] [data-ui=player-controls][data-paused]:has([data-ui=pause-screen][data-visible])::after{visibility:hidden}
+/* TV: player buttons change focus/hover style at once, without a CSS transition. */
+[data-tv] [data-ui=player-button]{transition:none}
+/* TV: pause screen shows at once, without the 700 ms opacity fade. */
+[data-tv] [data-ui=pause-screen]{transition:none}
