@@ -1,0 +1,9 @@
+/* TV performance bundle: tv-no-glass-blur + tv-no-settings-panel-animation + tv-no-settings-tab-transition + tv-no-settings-tab-marker-motion. Do not enable together with those single files. */
+/* TV: glass bars without backdrop blur (blur(24px) is expensive on a weak GPU). No effect when Theme -> Glass surface = Solid. */
+[data-tv] .glass-surface{backdrop-filter:none!important}
+/* TV: settings panels show at once, without fade-in/slide-in. */
+[data-tv] [data-ui=settings-panel]{animation:none!important}
+/* TV: settings tabs change style at once, without a CSS transition. */
+[data-tv] [data-ui=settings-tab]{transition:none!important}
+/* TV: the active-tab marker (motion.span with layoutId spring) jumps instead of sliding. */
+[data-tv] [data-ui=settings-tab] > span{transform:none!important}
