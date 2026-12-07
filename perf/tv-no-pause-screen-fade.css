@@ -1,0 +1,2 @@
+/* TV: pause screen shows at once, without the 700 ms opacity fade. */
+[data-tv] [data-ui=pause-screen]{transition:none}

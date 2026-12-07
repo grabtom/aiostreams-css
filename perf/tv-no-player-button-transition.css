@@ -1,0 +1,2 @@
+/* TV: player buttons change focus/hover style at once, without a CSS transition. */
+[data-tv] [data-ui=player-button]{transition:none}

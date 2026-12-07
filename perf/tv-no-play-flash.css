@@ -1,0 +1,2 @@
+/* TV: no full-screen flash on Play/Pause (motion.div scale animated in JS, features/player/feedback.tsx). */
+[data-tv] [data-ui=play-flash]{display:none}

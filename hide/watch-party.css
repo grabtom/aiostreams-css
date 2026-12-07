@@ -1,0 +1,10 @@
+/* Hide Watch party everywhere: main menu (all nav kinds), title actions, player button. With a TV rail, add fix/tv-rail-collapsed.css. */
+[data-ui=nav-item][data-name=party],
+[data-ui=rail-item][data-name=party],
+[data-ui=mobile-nav-item][data-name=party],
+[data-ui=account-menu-page][data-name=party],
+[data-vertical-menu-item-button][data-name=party],
+[data-ui=item-action][data-name=party],
+[data-ui=item-quick-action][data-name=party],
+[data-ui=item-more-action][data-name=party],
+[data-ui=player-button][data-name=party]{display:none!important}

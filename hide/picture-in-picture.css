@@ -1,0 +1,2 @@
+/* Hide the Picture-in-picture button in the player (the TV app has none; the browser keyboard shortcut stays). */
+[data-ui=player-button][data-name=picture-in-picture]{display:none!important}

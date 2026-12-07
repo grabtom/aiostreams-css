@@ -1,0 +1,5 @@
+/* Hide "Random episode" in title actions and item menu. */
+[data-ui=item-action][data-name=random],
+[data-ui=item-quick-action][data-name=random],
+[data-ui=item-more-action][data-name=random],
+[data-ui=item-menu] [data-name=random-episode]{display:none!important}

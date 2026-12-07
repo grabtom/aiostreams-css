@@ -1,0 +1,2 @@
+/* TV: no Radix tooltips (player and bar buttons); they are of no use with a remote. */
+[data-tv] .UI-Tooltip__root{display:none!important}

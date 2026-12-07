@@ -1,0 +1,7 @@
+/* Collapsed TV rail: show the real buttons, so menu items hidden by hide/*.css stay hidden there.
+   The collapsed rail draws a separate icon-only layer without data-name, so hidden menu items still show there.
+   Show the real buttons instead of that layer, and hide the 2 px of label they leak while the rail has no focus.
+   Needed with hide/watch-party.css or hide/playlists.css on a TV with the rail. */
+[data-ui=tv-rail]:not([data-shape]) > [aria-hidden]{display:none!important}
+[data-ui=tv-rail]:not([data-shape]) > div:last-child{opacity:1!important}
+[data-ui=tv-rail]:not([data-shape]):not(:focus-within) [data-ui=nav-item] > span:last-child{visibility:hidden}

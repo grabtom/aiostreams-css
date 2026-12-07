@@ -1,0 +1,2 @@
+/* TV: glass bars without backdrop blur (blur(24px) is expensive on a weak GPU). No effect when Theme -> Glass surface = Solid. */
+[data-tv] .glass-surface{backdrop-filter:none!important}

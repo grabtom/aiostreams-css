@@ -1,0 +1,2 @@
+/* TV: settings panels show at once, without fade-in/slide-in. */
+[data-tv] [data-ui=settings-panel]{animation:none!important}

@@ -1,0 +1,2 @@
+/* Hide the playback speed button in the player. */
+[data-ui=player-button][data-name=speed]{display:none!important}

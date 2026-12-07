@@ -1,0 +1,2 @@
+/* TV: the active-tab marker (motion.span with layoutId spring) jumps instead of sliding. */
+[data-tv] [data-ui=settings-tab] > span{transform:none!important}

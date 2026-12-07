@@ -1,0 +1,2 @@
+/* TV: settings tabs change style at once, without a CSS transition. */
+[data-tv] [data-ui=settings-tab]{transition:none!important}
