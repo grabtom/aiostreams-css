@@ -1,4 +1,5 @@
-/* Hide player buttons: playback speed, Picture-in-picture (the TV app has none; the browser keyboard shortcut stays), chapters. */
+/* Player buttons: hide playback speed, Picture-in-picture (the TV app has none; the browser keyboard shortcut stays) and chapters; move Versions to the end of the row. */
 [data-ui=player-button][data-name=speed],
 [data-ui=player-button][data-name=picture-in-picture],
 [data-ui=player-button][data-name=chapters]{display:none!important}
+[data-ui=player-button][data-name=versions]{order:1}
