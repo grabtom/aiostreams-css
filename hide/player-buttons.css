@@ -1,0 +1,4 @@
+/* Hide player buttons: playback speed, Picture-in-picture (the TV app has none; the browser keyboard shortcut stays), chapters. */
+[data-ui=player-button][data-name=speed],
+[data-ui=player-button][data-name=picture-in-picture],
+[data-ui=player-button][data-name=chapters]{display:none!important}
