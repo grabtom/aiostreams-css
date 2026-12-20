@@ -1,0 +1,7 @@
+/* Hide the age rating (TV-G, PG-13, ...) on the title page and in the card preview, with its separator dot. */
+[data-ui=item-meta] [data-name=age-rating],
+[data-ui=item-meta] [data-ui=meta-separator]:has(+ [data-name=age-rating]),
+[data-ui=item-meta] [data-name=age-rating]:first-child + [data-ui=meta-separator],
+[data-ui=card-preview-meta] [data-name=rating],
+[data-ui=card-preview-meta] [data-ui=meta-separator]:has(+ [data-name=rating]),
+[data-ui=card-preview-meta] [data-name=rating]:first-child + [data-ui=meta-separator]{display:none}

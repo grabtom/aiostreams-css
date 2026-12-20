@@ -13,6 +13,7 @@ Selectors checked against AIOStreams upstream `d5becebe9` (2026-12-07).
 | File | What it does | Raw address |
 |---|---|---|
 | `fix/tv-rail-collapsed.css` | Collapsed TV rail: show the real buttons, so menu items hidden by hide/*.css stay hidden there. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/fix/tv-rail-collapsed.css |
+| `hide/age-rating.css` | Hide the age rating (TV-G, PG-13, ...) on the title page and in the card preview, with its separator dot. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/age-rating.css |
 | `hide/imdb-score.css` | Hide the IMDb score. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/imdb-score.css |
 | `hide/picture-in-picture.css` | Hide the Picture-in-picture button in the player (the TV app has none; the browser keyboard shortcut stays). | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/picture-in-picture.css |
 | `hide/player-speed.css` | Hide the playback speed button in the player. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/player-speed.css |
