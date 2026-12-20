@@ -29,6 +29,7 @@ Selectors checked against AIOStreams upstream `d5becebe9` (2026-12-07).
 | `perf/tv-no-settings-tab-marker-motion.css` | TV: the active-tab marker (motion.span with layoutId spring) jumps instead of sliding. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-settings-tab-marker-motion.css |
 | `perf/tv-no-settings-tab-transition.css` | TV: settings tabs change style at once, without a CSS transition. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-settings-tab-transition.css |
 | `perf/tv-no-tooltips.css` | TV: no Radix tooltips (player and bar buttons); they are of no use with a remote. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-tooltips.css |
+| `style/filmweb-score-icon.css` | Filmweb score: the Filmweb logo in place of the yellow star. Only for a custom rating source named "Filmweb"; no effect in a build that already draws the source's own icon. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/filmweb-score-icon.css |
 | `style/title-glass-panel.css` | Title page (not collections): title, scores and overview on a dimmed frosted-glass panel. On TV: no blur, darker. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/title-glass-panel.css |
 
 `perf/` rules apply only on TV (`[data-tv]`).
