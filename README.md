@@ -12,6 +12,7 @@ Selectors checked against AIOStreams upstream `d5becebe9` (2026-12-07).
 
 | File | What it does | Raw address |
 |---|---|---|
+| `fix/score-alignment.css` | Scores in line with the year and genres beside them on the title page, in the hero and in the card preview, where they sit about 2 px too high. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/fix/score-alignment.css |
 | `fix/tv-rail-collapsed.css` | Collapsed TV rail: show the real buttons, so menu items hidden by hide/*.css stay hidden there. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/fix/tv-rail-collapsed.css |
 | `hide/age-rating.css` | Hide the age rating (TV-G, PG-13, ...) on the title page and in the card preview, with its separator dot. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/age-rating.css |
 | `hide/imdb-score.css` | Hide the IMDb score. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/imdb-score.css |

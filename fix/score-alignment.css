@@ -1,0 +1,3 @@
+/* Scores in line with the text beside them on the title page, in the hero and in the card preview.
+   They sit on the text's baseline by the foot of their icon, which draws them about 2 px too high. */
+:is([data-ui=item-meta],[data-ui=hero-meta],[data-ui=card-preview-meta]) > [data-name=score]{display:flex}
