@@ -1,0 +1,48 @@
+/* Home page and the rows inside a collection in a browser window, laid out like tv-netflix.css. Needs Hero = Rotates and "Preview the card you rest on" switched on.
+   Home's rows lack .relative only under a hero that follows the card pointed at, so that layout stays as it is. */
+@media (min-width:1024px){
+  /* Hero: a rounded box, the first row's top below it */
+  html:not([data-tv]) [data-ui=hero]:not([data-follow]){height:calc(75vh - var(--top-bar,0px));width:auto;margin:1.5rem 2.5rem 1.5rem 0;border:2px solid rgb(255 255 255/.3);border-radius:1rem}
+  html:not([data-tv]) [data-ui=hero]:not([data-follow]) :is([data-ui=hero-art],[data-ui=backdrop-frame]){-webkit-mask-image:none}
+  html:not([data-tv]) [data-ui=hero]:not([data-follow]) [data-ui=hero-shade]{--background:#000;opacity:.6}
+  html:not([data-tv]) [data-ui=hero]:not([data-follow]) [data-ui=hero-content]{inset-inline-start:0;padding:0 2rem 2rem}
+  html:not([data-tv]) [data-ui=hero]:not([data-follow]) [data-ui=hero-dots]{bottom:2.5rem;inset-inline-end:2rem}
+
+  /* Rows: tall posters without captions */
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]){--ring:#fff;--nf-card-w:calc(38vh*2/3)}
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=media-row-item]{flex-basis:calc(var(--nf-card-w) + 1rem)}
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-focus-frame]{border-radius:.5rem}
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]{--nf-card-w:calc(24vh*16/9)}
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=poster-card-text]{display:none}
+
+  /* Collections: smaller tiles in their own shape */
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:has([data-type=BoxSet]){--nf-card-w:11rem}
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]:has([data-type=BoxSet]){--nf-card-w:15rem}
+
+  /* The same sizes in the rows and grids of titles on other pages. A grid takes the number of columns that comes closest to the size. */
+  html:not([data-tv]) [data-row=sub-collections]{--nf-card-w:11rem}
+  html:not([data-tv]) [data-row=sub-collections][data-shape=wide]{--nf-card-w:15rem}
+  html:not([data-tv]) :is([data-row=similar],[data-row=sub-collections],[data-row^="search:"][data-shape=poster]) [data-ui=media-row-item]{flex-basis:calc(var(--nf-card-w,calc(38vh*2/3)) + 1rem)}
+  html:not([data-tv]) [data-ui=card-grid]{--nf-card-w:calc(38vh*2/3);grid-template-columns:repeat(auto-fill,minmax(calc(var(--nf-card-w)*.9),1fr))}
+  html:not([data-tv]) [data-ui=card-grid][data-shape=wide]{--nf-card-w:calc(24vh*16/9)}
+  html:not([data-tv]) [data-ui=card-grid]:has(> :first-child [data-type=BoxSet]){--nf-card-w:11rem}
+  html:not([data-tv]) [data-ui=card-grid][data-shape=wide]:has(> :first-child [data-type=BoxSet]){--nf-card-w:15rem}
+
+  /* The app keeps the picture within 2.6 times its own hero's height, which leaves a strip in this taller box */
+  html:not([data-tv]) [data-ui=hero]:not([data-follow]) [data-ui=backdrop-frame]{max-width:none}
+
+  /* The preview under the pointer: logo on the picture, details below it. It grows upwards, as the app keeps only its bottom in the window.
+     One opened by keyboard in a grid has a height set and stays as it is. */
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]){padding-bottom:7rem;translate:0 -7rem}
+  /* The app fades all of it over a playing trailer: the details below stay */
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) > div:first-child > div > div:nth-child(2){opacity:1}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) > div:first-child > div > .opacity-0:nth-child(2) :is(.bg-gradient-to-t,[data-ui=card-preview-logo],[data-ui=card-preview-title]){opacity:0}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) > div:first-child > div > div:nth-child(2) > div:first-child{top:55%}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) > div:first-child > div > div:nth-child(2) > div:nth-child(2){top:100%;bottom:auto;display:flex;flex-wrap:wrap;column-gap:.5rem;padding:.625rem 1rem 0}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) :is([data-ui=card-preview-logo],[data-ui=card-preview-title]){position:absolute;bottom:calc(100% + 1rem);inset-inline-start:1rem}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) [data-ui=card-preview-logo]{max-height:4.5rem;max-width:45%}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) :is([data-ui=card-preview-meta],[data-ui=card-preview-genres]){font-size:.875rem;line-height:1.25rem;color:rgb(209 213 219)}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) [data-ui=card-preview-meta] + [data-ui=card-preview-genres]::before{content:"• ";color:rgb(107 114 128)}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) :is([data-ui=card-preview-episode],[data-ui=card-preview-overview]){flex-basis:100%}
+  html:not([data-tv]) [data-ui=card-preview]:not([style*=height]) [data-ui=card-preview-overview]{font-size:.875rem;line-height:1.25rem;-webkit-line-clamp:3}
+}

@@ -1,0 +1,2 @@
+/* Hide the Upcoming row (episodes not aired yet) on the home page; the Calendar page still lists them. */
+[data-ui=home-rows] > [data-row=upcoming]{display:none!important}
