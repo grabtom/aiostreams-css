@@ -1,0 +1,76 @@
+{
+  "badges": [
+    {
+      "label": "2160p",
+      "match": "^2160p$",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/2160p.svg",
+      "group": "res",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "label": "1080p",
+      "match": "^1080p$",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/1080p.svg",
+      "group": "res",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "label": "720p",
+      "match": "^720p$",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/720p.svg",
+      "group": "res",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "label": "SD",
+      "match": "^(576|480|360|240|144)p$",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/sd.svg",
+      "group": "res",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "label": "Lektor PL",
+      "match": "\\u2060\\u2061",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/lektor-pl.svg",
+      "group": "a"
+    },
+    {
+      "label": "Napisy PL",
+      "match": "\\u2060\\u2063",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/napisy-pl.svg",
+      "group": "b"
+    },
+    {
+      "label": "Audio EN",
+      "match": "\\u2060\\u2062",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/audio-en.svg",
+      "group": "c"
+    },
+    {
+      "label": "Napisy EN",
+      "match": "\\u2060\\u2064",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/napisy-en.svg",
+      "group": "d"
+    },
+    {
+      "label": "Cached",
+      "match": "\\u200b\\u2061",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/cached.svg",
+      "group": "e"
+    },
+    {
+      "label": "Uncached",
+      "match": "\\u200b\\u2062",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/uncached.svg",
+      "group": "e"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/* Version list: 28 px image badges right under the name, description (file name) last and dimmed. Made for badges/pl.json. */
+[data-ui='dialog'] [data-ui='version-play'] > span:last-child { display: flex; flex-direction: column; }
+[data-ui='dialog'] [data-ui='version-play'] > span:last-child > [aria-hidden] { display: none; }
+[data-ui='dialog'] [data-ui='version-name'] { padding-inline-end: 2rem; }
+[data-ui='dialog'] [data-ui='version-badges'] { order: 1; gap: 8px; margin: 6px 0 0 !important; padding: 0; }
+[data-ui='dialog'] [data-ui='version-description'] { order: 2; margin: 8px 0 0 !important; font-size: 13px; color: #8d8d94; }
+[data-ui='dialog'] [data-ui='version-badge'] { height: 28px; padding: 0; border: 0; }
+[data-ui='dialog'] [data-ui='version-badge'] img { max-height: 28px; max-width: none; }
