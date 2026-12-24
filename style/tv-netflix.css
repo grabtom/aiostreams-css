@@ -6,7 +6,6 @@
    Home's rows lack .relative only under a hero that follows the focused card, so that layout stays as it is. */
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]){
   --nf-card-w:calc(50vh*2/3);
-  --nf-text:8.25rem;
   /* The app stops a tall row a quarter of the screen down; its title and cards are drawn this much higher. */
   --nf-up:18.5vh;
 }
@@ -28,26 +27,25 @@
    its margin brings the next row up to its cards. */
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]){--ring:#fff;padding-bottom:11vh}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]{
-  --nf-card-h:50vh;
+  /* The poster with its title and year */
+  --nf-card-h:calc(50vh + 2.75rem);
   display:flow-root;
   height:51vh;
   margin-top:calc(var(--nf-up) + 1.5rem);
-  margin-bottom:calc(var(--nf-card-h) + 4.25rem - var(--nf-up) - 51vh);
+  margin-bottom:calc(var(--nf-card-h) + 3.5rem - var(--nf-up) - 51vh);
 }
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:last-child{margin-bottom:1.875rem}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:first-child{margin-top:calc(var(--nf-up) + 2.5rem)}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row] > :first-child{margin-top:calc(var(--nf-up)*-1)}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) .UI-Carousel__content{padding-bottom:var(--nf-text)}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=media-row-item]{flex-basis:calc(var(--nf-card-w) + 1rem)}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-focus-frame]{border-radius:.5rem}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]{--nf-card-w:calc(38vh*16/9);--nf-card-h:calc(38vh + 3rem)}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=poster-card-text]{display:none}
 
-/* Collections: small tiles in their own shape */
+/* Collections: small tiles in their own shape, without a caption, as the picture is the name */
+[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-type=BoxSet] [data-ui=poster-card-text]{display:none}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:has([data-type=BoxSet]){
   --nf-card-w:8.5rem;
   --nf-card-h:12.75rem;
-  --nf-text:.375rem;
 }
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:has([data-type=BoxSet][data-shape=square]){--nf-card-h:8.5rem}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]:has([data-type=BoxSet]){--nf-card-w:11.5rem;--nf-card-h:6.5rem}
@@ -60,37 +58,6 @@
 [data-tv] [data-ui=card-grid][data-shape=wide]{--nf-card-w:calc(38vh*16/9)}
 [data-tv] [data-ui=card-grid]:has(> :first-child [data-type=BoxSet]){--nf-card-w:8.5rem}
 [data-tv] [data-ui=card-grid][data-shape=wide]:has(> :first-child [data-type=BoxSet]){--nf-card-w:11.5rem}
-
-/* The rows below move down only while a card is open. They wait before they move back, so the next card along can open without them moving twice.
-   Only what is in a row moves, as the app measures the row itself to scroll to it. */
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row] > *{transition:translate .25s ease-out 1.5s}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:has([data-open]) ~ [data-ui=media-row] > *{translate:0 6.5rem;transition-delay:0s}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]:has([data-open]) ~ [data-ui=media-row] > *{translate:0 3.5rem}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:focus-within > *{transition:none}
-@media (prefers-reduced-motion:reduce){[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row] > *{transition-duration:0s}}
-
-/* The opened card: logo on the picture, details below it */
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-open]:not([data-opening]) :is([data-focus-frame],[data-ui=open-card]){overflow:visible}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-open] [data-ui=wide-card-text]{visibility:hidden}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] > div:first-child > div:first-child{border-radius:.5rem;overflow:hidden}
-/* The app fades all of it over a playing trailer: the details below stay */
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] > div:first-child > div:nth-child(2){opacity:1}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] > div:first-child > .opacity-0:nth-child(2) :is(.bg-gradient-to-t,[data-ui=card-preview-logo],[data-ui=card-preview-title]){opacity:0}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] > div:first-child > div:nth-child(2) > div:first-child{top:55%;border-radius:0 0 .5rem .5rem}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] > div:first-child > div:nth-child(2) > div:nth-child(2){
-  top:100%;
-  bottom:auto;
-  display:flex;
-  flex-wrap:wrap;
-  column-gap:.5rem;
-  padding:.375rem 0 0;
-}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] :is([data-ui=card-preview-logo],[data-ui=card-preview-title]){position:absolute;bottom:calc(100% + 1rem);inset-inline-start:1rem}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] [data-ui=card-preview-logo]{max-height:4.5rem;max-width:45%}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] :is([data-ui=card-preview-meta],[data-ui=card-preview-genres]){font-size:.875rem;line-height:1.25rem;color:rgb(209 213 219)}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] [data-ui=card-preview-meta] + [data-ui=card-preview-genres]::before{content:"• ";color:rgb(107 114 128)}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] :is([data-ui=card-preview-episode],[data-ui=card-preview-overview]){flex-basis:100%}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=open-card] [data-ui=card-preview-overview]{font-size:1rem;line-height:1.4rem;-webkit-line-clamp:3}
 
 /* ===== Title page (not collections) =====
    Art over the whole screen, title and details on the left, actions one under another. The first screen ends at the heading of the row below. */
