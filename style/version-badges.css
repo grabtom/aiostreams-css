@@ -9,4 +9,3 @@
 [data-ui='dialog'] [data-ui='version-badge'] img { flex: none; max-height: 28px; max-width: none; margin: 8px 8px 0 0; }
 [data-ui='dialog'] [data-ui='version-badge'] img[alt$='0p'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='SD'] { order: -3; max-height: 24px; margin: 0 8px 0 0; }
 [data-ui='dialog'] [data-ui='version-badge'] img[alt='DEB'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='PLS'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='TB7'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='XT7'] { order: -2; max-height: 24px; margin: 0 10px 0 0; }
-[data-ui='dialog'] [data-ui='version-badge'] img[alt='2160p'] { filter: invert(.815) brightness(1.24); }

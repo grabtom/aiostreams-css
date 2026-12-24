@@ -3,7 +3,7 @@
     {
       "label": "2160p",
       "match": "^2160p$",
-      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/2160p.svg",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/quality-2160p.svg",
       "group": "res",
       "fields": [
         "resolution"
@@ -12,7 +12,7 @@
     {
       "label": "1080p",
       "match": "^1080p$",
-      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/1080p.svg",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/quality-1080p.svg",
       "group": "res",
       "fields": [
         "resolution"
@@ -21,7 +21,7 @@
     {
       "label": "720p",
       "match": "^720p$",
-      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/720p.svg",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/quality-720p.svg",
       "group": "res",
       "fields": [
         "resolution"
@@ -30,7 +30,7 @@
     {
       "label": "SD",
       "match": "^(576|480|360|240|144)p$",
-      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/sd.svg",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/quality-sd.svg",
       "group": "res",
       "fields": [
         "resolution"
