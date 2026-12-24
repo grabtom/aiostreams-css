@@ -1,8 +1,12 @@
-/* Version list: 28 px image badges right under the name, description (file name) last and dimmed. Made for badges/pl.json. */
-[data-ui='dialog'] [data-ui='version-play'] > span:last-child { display: flex; flex-direction: column; }
+/* Version list: quality and source badges before the name, then the description, then language and cache badges.
+   Made for badges/pl.json: badges are placed by their label (the image's alt). */
+[data-ui='dialog'] [data-ui='version-play'] > span:last-child { display: flex; flex-wrap: wrap; align-items: center; }
 [data-ui='dialog'] [data-ui='version-play'] > span:last-child > [aria-hidden] { display: none; }
-[data-ui='dialog'] [data-ui='version-name'] { padding-inline-end: 2rem; }
-[data-ui='dialog'] [data-ui='version-badges'] { order: 1; gap: 8px; margin: 6px 0 0 !important; padding: 0; }
-[data-ui='dialog'] [data-ui='version-description'] { order: 2; margin: 8px 0 0 !important; font-size: 13px; color: #8d8d94; }
-[data-ui='dialog'] [data-ui='version-badge'] { height: 28px; padding: 0; border: 0; }
-[data-ui='dialog'] [data-ui='version-badge'] img { max-height: 28px; max-width: none; }
+[data-ui='dialog'] [data-ui='version-playing'] { order: -4; margin: 0 8px 0 0 !important; }
+[data-ui='dialog'] [data-ui='version-name'] { order: -1; flex: 1 1 110px; min-width: 0; margin: 0 !important; padding-inline-end: 1.5rem; font-size: 14px; line-height: 20px; color: #d6d6dc; }
+[data-ui='dialog'] [data-ui='version-description'] { flex: 0 0 100%; margin: 8px 0 0 !important; font-size: 13px; color: #8d8d94; word-break: break-all; }
+[data-ui='dialog'] [data-ui='version-badges'], [data-ui='dialog'] [data-ui='version-badge'] { display: contents; }
+[data-ui='dialog'] [data-ui='version-badge'] img { flex: none; max-height: 28px; max-width: none; margin: 8px 8px 0 0; }
+[data-ui='dialog'] [data-ui='version-badge'] img[alt$='0p'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='SD'] { order: -3; max-height: 24px; margin: 0 8px 0 0; }
+[data-ui='dialog'] [data-ui='version-badge'] img[alt='DEB'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='PLS'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='TB7'], [data-ui='dialog'] [data-ui='version-badge'] img[alt='XT7'] { order: -2; max-height: 24px; margin: 0 10px 0 0; }
+[data-ui='dialog'] [data-ui='version-badge'] img[alt='2160p'] { filter: invert(.815) brightness(1.24); }

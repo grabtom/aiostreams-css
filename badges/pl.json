@@ -71,6 +71,42 @@
       "match": "\\u200b\\u2062",
       "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/uncached.svg",
       "group": "e"
+    },
+    {
+      "label": "XT7",
+      "match": "\\bxt7\\b",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/src-xt7.svg",
+      "group": "src",
+      "fields": [
+        "indexer"
+      ]
+    },
+    {
+      "label": "TB7",
+      "match": "\\btb7\\b",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/src-tb7.svg",
+      "group": "src",
+      "fields": [
+        "indexer"
+      ]
+    },
+    {
+      "label": "PLS",
+      "match": "pl streams",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/src-pls.svg",
+      "group": "src",
+      "fields": [
+        "addon"
+      ]
+    },
+    {
+      "label": "DEB",
+      "match": ".",
+      "image": "https://cdn.jsdelivr.net/gh/grabtom/aiostreams-css@main/badges/src-debrid.svg",
+      "group": "src",
+      "fields": [
+        "service"
+      ]
     }
   ]
 }
