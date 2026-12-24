@@ -1,5 +1,8 @@
 /* TV laid out like Netflix: the home page with the rows inside a collection, then the title page.
-   Do not enable together with title-glass-panel.css. */
+   Do not enable together with title-glass-panel.css. Includes perf/tv-no-tooltips.css. */
+
+/* No tooltips: they are of no use with a remote */
+[data-tv] .UI-Tooltip__root{display:none!important}
 
 /* ===== Home page and the rows inside a collection =====
    Needs Hero = Rotates and "Preview the card you rest on" switched on.

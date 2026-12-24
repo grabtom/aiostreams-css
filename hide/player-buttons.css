@@ -1,5 +1,28 @@
-/* Player buttons: hide playback speed, Picture-in-picture (the TV app has none; the browser keyboard shortcut stays) and chapters; move Versions to the end of the row. */
+/* Player buttons: hide playback speed and chapters.
+   The bar at the bottom: audio, subtitles and versions on the left, playback in the middle, the rest on the right with episodes first and full screen last. */
 [data-ui=player-button][data-name=speed],
-[data-ui=player-button][data-name=picture-in-picture],
 [data-ui=player-button][data-name=chapters]{display:none!important}
-[data-ui=player-button][data-name=versions]{order:1}
+
+/* The buttons on the right join the bar's own line, so all but playback can be ordered along it, with a gap that takes the free room */
+[data-ui=player-bottom-bar] > :last-child{position:relative}
+[data-ui=player-bottom-bar] > :last-child > :last-child{display:contents}
+[data-ui=player-bottom-bar] > :last-child::before{content:"";order:-1;flex:1}
+[data-ui=player-bottom-bar] [data-name=audio]{order:-5}
+[data-ui=player-bottom-bar] [data-name=subtitles]{order:-4}
+[data-ui=player-bottom-bar] [data-name=versions]{order:-3}
+[data-ui=player-bottom-bar] [data-ui=volume]{order:-2}
+[data-ui=player-bottom-bar] [data-name=episodes]{order:-1}
+[data-ui=player-bottom-bar] [data-name=statistics]{order:1}
+[data-ui=player-bottom-bar] [data-name=fit]{order:2}
+[data-ui=player-bottom-bar] [data-name=picture-in-picture]{order:3}
+[data-ui=player-bottom-bar] [data-name=fullscreen]{order:4}
+
+/* Playback in the middle: previous, back, play, forward, next */
+[data-ui=player-bottom-bar] > :last-child > :first-child{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+[data-ui=player-bottom-bar] [data-name=previous]{order:-2}
+[data-ui=player-bottom-bar] [data-name=back]{order:-1}
+[data-ui=player-bottom-bar] [data-name=forward]{order:1}
+[data-ui=player-bottom-bar] [data-name=next]{order:2}
+/* TV: a larger play button. Its higher top also makes it the nearest one to the seek bar, so Down goes to it and not to audio. */
+[data-tv] [data-ui=player-bottom-bar] > :last-child{min-height:calc(var(--control) + 1.25rem)}
+[data-tv] [data-ui=player-bottom-bar] [data-name=play]{--control:4.5rem;--icon:2.5rem}

@@ -8,14 +8,14 @@
   html:not([data-tv]) [data-ui=hero]:not([data-follow]) [data-ui=hero-content]{inset-inline-start:0;padding:0 2rem 2rem}
   html:not([data-tv]) [data-ui=hero]:not([data-follow]) [data-ui=hero-dots]{bottom:2.5rem;inset-inline-end:2rem}
 
-  /* Rows: tall posters without captions */
+  /* Rows: tall posters */
   html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]){--ring:#fff;--nf-card-w:calc(38vh*2/3)}
   html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=media-row-item]{flex-basis:calc(var(--nf-card-w) + 1rem)}
   html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-focus-frame]{border-radius:.5rem}
   html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]{--nf-card-w:calc(24vh*16/9)}
-  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=poster-card-text]{display:none}
 
-  /* Collections: smaller tiles in their own shape */
+  /* Collections: smaller tiles in their own shape, without a caption, as the picture is the name */
+  html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-type=BoxSet] [data-ui=poster-card-text]{display:none}
   html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row]:has([data-type=BoxSet]){--nf-card-w:11rem}
   html:not([data-tv]) :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]:has([data-type=BoxSet]){--nf-card-w:15rem}
 
