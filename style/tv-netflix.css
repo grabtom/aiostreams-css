@@ -45,6 +45,12 @@
 /* A size that rounds to a pixel off 16:9 makes the app flash the poster before the details. 37.5vh is 480x270 on a TV; at other heights the poster is just left out. */
 [data-tv] [data-shape=wide] [data-ui=open-card-poster]{display:none}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]{--nf-card-w:calc(37.5vh*16/9);--nf-card-h:calc(37.5vh + 3rem)}
+/* Wide cards: the picture stays put while the logo and details fade in over it. The app hides it at once, which shows the dark frame for a moment. */
+[data-tv] [data-shape=wide] [data-open]:not([data-trailer]) [data-focus-frame] > *{visibility:visible}
+[data-tv] [data-shape=wide] [data-ui=open-card]{opacity:1!important}
+[data-tv] [data-shape=wide] [data-ui=open-card] > :first-child > *{will-change:opacity;transition-duration:1s}
+[data-tv] [data-shape=wide] [data-ui=open-card].invisible > :first-child > *{opacity:0}
+[data-tv] [data-shape=wide] [data-ui=open-card] [data-ui=artwork]{transform:scale(1.03)}
 
 /* Collections: small tiles in their own shape, without a caption, as the picture is the name */
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-type=BoxSet] [data-ui=poster-card-text]{display:none}
