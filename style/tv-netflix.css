@@ -1,5 +1,5 @@
 /* TV laid out like Netflix: the home page with the rows inside a collection, then the title page.
-   Do not enable together with title-glass-panel.css. Includes perf/tv-no-tooltips.css. */
+   Includes perf/tv-no-tooltips.css. */
 
 /* No tooltips: they are of no use with a remote */
 [data-tv] .UI-Tooltip__root{display:none!important}
@@ -42,7 +42,9 @@
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-ui=media-row] > :first-child{margin-top:calc(var(--nf-up)*-1)}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-ui=media-row-item]{flex-basis:calc(var(--nf-card-w) + 1rem)}
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-focus-frame]{border-radius:.5rem}
-[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]{--nf-card-w:calc(38vh*16/9);--nf-card-h:calc(38vh + 3rem)}
+/* A size that rounds to a pixel off 16:9 makes the app flash the poster before the details. 37.5vh is 480x270 on a TV; at other heights the poster is just left out. */
+[data-tv] [data-shape=wide] [data-ui=open-card-poster]{display:none}
+[data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) > [data-shape=wide]{--nf-card-w:calc(37.5vh*16/9);--nf-card-h:calc(37.5vh + 3rem)}
 
 /* Collections: small tiles in their own shape, without a caption, as the picture is the name */
 [data-tv] :is([data-ui=home-rows].relative,[data-ui=collection-rows]) [data-type=BoxSet] [data-ui=poster-card-text]{display:none}
@@ -58,7 +60,7 @@
 [data-tv] [data-row=sub-collections][data-shape=wide]{--nf-card-w:11.5rem}
 [data-tv] :is([data-row=similar],[data-row=sub-collections],[data-row^="search:"][data-shape=poster]) [data-ui=media-row-item]{flex-basis:calc(var(--nf-card-w,calc(50vh*2/3)) + 1rem)}
 [data-tv] [data-ui=card-grid]{--nf-card-w:calc(50vh*2/3);grid-template-columns:repeat(auto-fill,minmax(calc(var(--nf-card-w)*.9),1fr))}
-[data-tv] [data-ui=card-grid][data-shape=wide]{--nf-card-w:calc(38vh*16/9)}
+[data-tv] [data-ui=card-grid][data-shape=wide]{--nf-card-w:calc(37.5vh*16/9)}
 [data-tv] [data-ui=card-grid]:has(> :first-child [data-type=BoxSet]){--nf-card-w:8.5rem}
 [data-tv] [data-ui=card-grid][data-shape=wide]:has(> :first-child [data-type=BoxSet]){--nf-card-w:11.5rem}
 
@@ -100,6 +102,20 @@
 [data-tv] [data-ui=item-page]:not([data-type=BoxSet]) [data-ui=item-genre]{gap:.625rem;height:auto;padding:0;border:0;background:none;font-size:.875rem;font-weight:400;color:rgb(229 231 235)}
 [data-tv] [data-ui=item-page]:not([data-type=BoxSet]) [data-ui=item-genre]::before{content:"•";color:rgb(107 114 128)}
 
+/* More (on every page that has it): the whole overview in the middle of the screen, in the page's own type, in place of a small box beside the button */
+[data-tv] [data-radix-popper-content-wrapper]:has(> [data-ui=overview-popover]){inset:0!important;transform:none!important;display:grid;place-items:center}
+[data-tv] [data-radix-popper-content-wrapper]:has(> [data-ui=overview-popover][data-state=open]){background:rgb(0 0 0/.75)}
+[data-tv] [data-ui=overview-popover][data-state=closed]{animation-fill-mode:forwards}
+[data-tv] [data-ui=overview-popover]{width:46rem;max-height:80vh;border-radius:1rem}
+[data-tv] [data-ui=overview-popover] [data-ui=overview-banner]{height:16rem}
+/* Faded out above the title, as the picture often has the title in it */
+[data-tv] [data-ui=overview-popover] [data-ui=overview-banner] > div{opacity:.6;-webkit-mask-image:linear-gradient(#000 25%,transparent 70%);mask-image:linear-gradient(#000 25%,transparent 70%)}
+[data-tv] [data-ui=overview-popover] > :last-child{padding:2.5rem}
+[data-tv] [data-ui=overview-popover] [data-ui=overview-banner] + div{padding-top:10rem}
+[data-tv] [data-ui=overview-popover] > :last-child > div > p:first-child{font-size:2rem;font-weight:700;color:#fff}
+[data-tv] [data-ui=overview-popover] > :last-child > div > p + p{font-size:1.0625rem}
+[data-tv] [data-ui=overview-popover] [data-ui=overview-text]{font-size:1.25rem;line-height:1.6;color:rgb(229 231 235)}
+
 /* Actions: play, restart and trailer each on its own line with its name, the rest as a line of icons that show their name with focus */
 [data-tv] [data-ui=item-page]:not([data-type=BoxSet]) [data-ui=item-actions]{gap:.25rem;margin-top:1.25rem;margin-inline-start:-1rem}
 [data-tv] [data-ui=item-page]:not([data-type=BoxSet]) [data-ui=item-actions] > div{flex-direction:column;align-items:flex-start;gap:.25rem;width:100%}
@@ -113,7 +129,7 @@
 [data-tv] [data-ui=item-page]:not([data-type=BoxSet]) [data-ui=item-actions] :is([data-name=restart],button[aria-label]:focus-visible)::after{content:attr(aria-label);margin-inline-start:.5rem}
 
 /* Episodes as large as Continue watching */
-[data-tv] [data-name=episodes] [data-shape=wide] [data-ui=media-row-item]{flex-basis:calc(38vh*16/9 + 1rem)}
+[data-tv] [data-name=episodes] [data-shape=wide] [data-ui=media-row-item]{flex-basis:calc(37.5vh*16/9 + 1rem)}
 
 /* Seasons with posters: their names as pills, so the episodes fit on the same screen, with the watched mark kept.
    All one width, as the app measures the first two to know which to draw. */

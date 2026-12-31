@@ -1,4 +1,4 @@
-/* TV player bundle: tv-no-play-flash + tv-no-player-button-transition + tv-no-pause-screen-fade, with a pause/play circle in the middle in place of the play flash. Do not enable together with those single files. */
+/* TV player bundle: tv-no-play-flash + tv-no-player-button-transition + tv-no-pause-screen-fade, with a pause/play circle in the middle in place of the play flash, and no flash of a drawer or dialog after it closes. Do not enable together with those single files. */
 /* Circle in the middle: paused = pause circle, hidden while the pause screen shows; on resume = play circle for a moment.
    A transition, not an animation, so nothing shows when the player opens (it starts unpaused and waiting). Look taken from HTPC Style (community ax7025fm99). */
 [data-tv] [data-ui=play-flash]{display:none}
@@ -9,3 +9,5 @@ html[data-tv] [data-ui=player-controls][data-paused]:has([data-ui=pause-screen][
 [data-tv] [data-ui=player-button]{transition:none}
 /* TV: pause screen shows at once, without the 700 ms opacity fade. */
 [data-tv] [data-ui=pause-screen]{transition:none}
+/* Drawers and dialogs stay hidden after the closing animation, until the app removes them */
+[data-tv] :is(.UI-Drawer__overlay,.UI-Drawer__content,.UI-Modal__overlay,.UI-Modal__content)[data-state=closed]{animation-fill-mode:forwards}

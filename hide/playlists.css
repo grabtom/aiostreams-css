@@ -1,10 +1,14 @@
-/* Hide Playlists everywhere: main menu (all nav kinds), "Add to playlist" in title actions and item menu. With a TV rail, add fix/tv-rail-collapsed.css. */
+/* Hide Playlists everywhere: main menu (all nav kinds) and the account menu, "Add to playlist" in title actions and item menu. With a TV rail, add fix/tv-rail-collapsed.css. */
 [data-ui=nav-item][data-name=playlists],
 [data-ui=rail-item][data-name=playlists],
 [data-ui=mobile-nav-item][data-name=playlists],
 [data-ui=account-menu-page][data-name=playlists],
+[data-ui=top-menu-page][data-name=playlists],
 [data-vertical-menu-item-button][data-name=playlists],
 [data-ui=item-action][data-name=add-to-playlist],
 [data-ui=item-quick-action][data-name=add-to-playlist],
 [data-ui=item-more-action][data-name=add-to-playlist],
 [data-ui=item-menu] [data-name=add-to-playlist]{display:none!important}
+/* Top tabs: an empty box in place of display:none. The account button opens its menu only while a page is missing from the bar;
+   with none missing it goes straight to the profiles. */
+[data-ui=top-tabs-pages] [data-ui=nav-item][data-name=playlists]{display:block!important;position:absolute;visibility:hidden;width:0;height:0;padding:0}

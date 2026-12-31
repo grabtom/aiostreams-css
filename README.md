@@ -17,12 +17,11 @@ Selectors checked against AIOStreams upstream `d5becebe9` (2026-12-07).
 | `hide/age-rating.css` | Hide the age rating (TV-G, PG-13, ...) on the title page and in the card preview, with its separator dot. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/age-rating.css |
 | `hide/imdb-score.css` | Hide the IMDb score. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/imdb-score.css |
 | `hide/player-buttons.css` | Player buttons: hide playback speed and chapters. Bottom bar: audio, subtitles and versions on the left, playback in the middle, the rest on the right. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/player-buttons.css |
-| `hide/playlists.css` | Hide Playlists everywhere: main menu (all nav kinds), "Add to playlist" in title actions and item menu. With a TV rail, add fix/tv-rail-collapsed.css. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/playlists.css |
+| `hide/playlists.css` | Hide Playlists everywhere: main menu (all nav kinds) and the account menu, "Add to playlist" in title actions and item menu. With a TV rail, add fix/tv-rail-collapsed.css. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/playlists.css |
 | `hide/random-episode.css` | Hide "Random episode" in title actions and item menu. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/random-episode.css |
 | `hide/upcoming.css` | Hide the Upcoming row (episodes not aired yet) on the home page; the Calendar page still lists them. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/upcoming.css |
-| `hide/watch-party.css` | Hide Watch party everywhere: main menu (all nav kinds), title actions, player button. With a TV rail, add fix/tv-rail-collapsed.css. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/watch-party.css |
-| `perf/tv-bundle-glass-settings.css` | TV performance bundle: glass blur + the three settings mods in one file. Do not enable together with those single files. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-bundle-glass-settings.css |
-| `perf/tv-bundle-player.css` | TV player bundle: no play flash, no player button transition, no pause screen fade, plus a pause/play circle in the middle of the screen. Do not enable together with those single files. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-bundle-player.css |
+| `hide/watch-party.css` | Hide Watch party everywhere: main menu (all nav kinds) and the account menu, title actions, player button. With a TV rail, add fix/tv-rail-collapsed.css. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/hide/watch-party.css |
+| `perf/tv-bundle-player.css` | TV player bundle: no play flash, no player button transition, no pause screen fade, plus a pause/play circle in the middle of the screen, and no flash of a drawer or dialog after it closes. Do not enable together with those single files. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-bundle-player.css |
 | `perf/tv-no-glass-blur.css` | TV: glass bars without backdrop blur (blur(24px) is expensive on a weak GPU). No effect when Theme -> Glass surface = Solid. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-glass-blur.css |
 | `perf/tv-no-pause-screen-fade.css` | TV: pause screen shows at once, without the 700 ms opacity fade. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-pause-screen-fade.css |
 | `perf/tv-no-play-flash.css` | TV: no full-screen flash on Play/Pause (motion.div scale animated in JS, features/player/feedback.tsx). | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-play-flash.css |
@@ -32,8 +31,8 @@ Selectors checked against AIOStreams upstream `d5becebe9` (2026-12-07).
 | `perf/tv-no-settings-tab-transition.css` | TV: settings tabs change style at once, without a CSS transition. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-settings-tab-transition.css |
 | `perf/tv-no-tooltips.css` | TV: no Radix tooltips (player and bar buttons); they are of no use with a remote. Already in `style/tv-netflix.css`. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/perf/tv-no-tooltips.css |
 | `style/desktop-netflix-home.css` | Netflix-like home page and collections in the browser and desktop app, from 1024 px wide. [Needs two settings](#netflix-layout). | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/desktop-netflix-home.css |
+| `style/favourite-heart.css` | A heart in the corner of the posters of your favourites. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/favourite-heart.css |
 | `style/filmweb-score-icon.css` | Filmweb score: the Filmweb logo in place of the yellow star. Only for a custom rating source named "Filmweb"; no effect in a build that already draws the source's own icon. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/filmweb-score-icon.css |
-| `style/title-glass-panel.css` | Title page (not collections): title, scores and overview on a dimmed frosted-glass panel. On TV: no blur, darker. | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/title-glass-panel.css |
 | `style/tv-netflix.css` | Netflix-like home page, collections and title page on TV, without tooltips. [Needs two settings](#netflix-layout). | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/tv-netflix.css |
 | `style/version-badges.css` | Version list: quality and source badges before the name, the description dimmed, language and cache badges at the bottom. Made for [the badge pack](#version-badges). | https://raw.githubusercontent.com/grabtom/aiostreams-css/main/style/version-badges.css |
 
@@ -44,8 +43,11 @@ Selectors checked against AIOStreams upstream `d5becebe9` (2026-12-07).
 For `style/tv-netflix.css` and `style/desktop-netflix-home.css`:
 
 - Set Hero = Rotates and turn on "Preview the card you rest on" (per device).
-- Do not enable `style/tv-netflix.css` together with `style/title-glass-panel.css`.
 - TV: while a trailer plays behind a title page, Up opens it. Press Back to return, or turn those trailers off in Settings → Trailers.
+
+## Account button
+
+With `hide/playlists.css` and `hide/watch-party.css` both on, the account button of the top tabs opens the profile picker at once. It still opens its menu first while another page, such as Activity, does not fit in the bar.
 
 ## Version badges
 
